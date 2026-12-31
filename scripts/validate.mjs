@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  SIZES, POSITIONS, BACKDROPS, PLAN_CODES, ACTIONS, VARIANTS,
+  SIZES, POSITIONS, BACKDROPS, PLAN_CODE_RE, ACTIONS, VARIANTS,
   TONES, CORNER, TAGS, ATTRS, STYLE_PROPS, HOME_CONTAINERS, HOME_ACTIONS, HOME_ICONS,
   VARIABLE_RE, checkVariable,
 } from './core/contract.mjs';
@@ -100,7 +100,7 @@ function validateMessage(code, file) {
       if (a.action === 'url' && !/^https:\/\//.test(a.url ?? '')) fail(where, `actions[${i}]: la acción url necesita "url" https://`);
       if (a.action !== 'url' && 'url' in a) fail(where, `actions[${i}]: "url" solo va con la acción url`);
       if (('plan' in a || 'interval' in a) && a.action !== 'checkout') fail(where, `actions[${i}]: "plan"/"interval" solo van con la acción checkout`);
-      if ('plan' in a && !PLAN_CODES.includes(a.plan)) fail(where, `actions[${i}]: plan "${a.plan}" desconocido (plan_01, plan_02, plan_03)`);
+      if ('plan' in a && !PLAN_CODE_RE.test(a.plan ?? '')) fail(where, `actions[${i}]: plan "${a.plan}" no es un código de plan de billing (plan_02, plan_03…)`);
       if ('interval' in a && !['month', 'year'].includes(a.interval)) fail(where, `actions[${i}]: interval "${a.interval}" inválido (month, year)`);
       if ('variant' in a && !VARIANTS.includes(a.variant)) fail(where, `actions[${i}]: variant "${a.variant}" inválido (${VARIANTS.join(', ')})`);
     });

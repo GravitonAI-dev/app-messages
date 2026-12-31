@@ -28,8 +28,8 @@
     },
     {
       "label": {
-        "es": "Activar {{plan.plan_01.name}}",
-        "en": "Activate {{plan.plan_01.name}}"
+        "es": "Activar {{plan.plan_02.name}}",
+        "en": "Activate {{plan.plan_02.name}}"
       },
       "action": "checkout",
       "variant": "primary"

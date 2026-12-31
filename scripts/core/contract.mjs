@@ -7,7 +7,10 @@ export const BACKDROPS = ['blur', 'none'];
 export const COLOR_ROLES = ['brandPrimary', 'brandHover', 'accentSoft', 'accentLine', 'textOnAccent', 'surface', 'surfaceMuted', 'surfaceRaised',
   'textPrimary', 'textHeading', 'textSecondary', 'textMuted', 'textTertiary', 'border', 'divider', 'controlBorder', 'controlFill',
   'success', 'successSurface', 'warning', 'warningSurface', 'danger', 'dangerText', 'dangerSurface', 'infoSurface', 'logoText', 'brandSurface', 'brandLight'];
-export const PLAN_CODES = ['plan_01', 'plan_02', 'plan_03'];
+/** La forma de un código de plan. Cuáles se venden lo dice billing (`getPlans`), no este repo. */
+export const PLAN_CODE_RE = /^plan_\d+$/;
+/** `{{plan.<código>.name}}`: el nombre que billing da a ese plan. */
+export const PLAN_NAME_VARIABLE_RE = /^plan\.plan_\d+\.name$/;
 export const ACTIONS = ['checkout', 'url', 'recheck', 'dismiss', 'signout'];
 export const VARIANTS = ['primary', 'secondary', 'ghost', 'danger'];
 export const TONES = ['info', 'success', 'warning', 'danger'];
@@ -32,7 +35,7 @@ export const HOME_ICONS = ['add', 'upload', 'audio', 'lock', 'info', 'shield', '
 // la app aún no los entiende y el validador los rechaza.
 
 /** Datos de la sesión y de billing, que la app ya tiene. */
-export const SESSION_VARIABLES = ['user_name', 'user.name', 'plan_name', ...PLAN_CODES.map((c) => `plan.${c}.name`)];
+export const SESSION_VARIABLES = ['user_name', 'user.name', 'plan_name'];
 
 /** Atajos que la app calcula a partir de `params` (p. ej. la fecha ya formateada). */
 export const VARIABLE_ALIASES = {
@@ -61,7 +64,7 @@ export function checkVariable(name, filters, { allowColors }) {
     else if (!COLOR_ROLES.includes(name.slice(2))) problems.push(`{{${name}}}: rol de color desconocido. Admitidos: ${COLOR_ROLES.join(', ')}`);
     return problems;
   }
-  const known = SESSION_VARIABLES.includes(name) || name in VARIABLE_ALIASES || COMPUTED_VARIABLES.includes(name) || PARAMS_VARIABLE_RE.test(name);
-  if (!known) problems.push(`variable {{${name}}} desconocida. Admitidas: ${[...SESSION_VARIABLES, ...Object.keys(VARIABLE_ALIASES), ...COMPUTED_VARIABLES, 'params.<clave>'].join(', ')}`);
+  const known = SESSION_VARIABLES.includes(name) || name in VARIABLE_ALIASES || COMPUTED_VARIABLES.includes(name) || PARAMS_VARIABLE_RE.test(name) || PLAN_NAME_VARIABLE_RE.test(name);
+  if (!known) problems.push(`variable {{${name}}} desconocida. Admitidas: ${[...SESSION_VARIABLES, ...Object.keys(VARIABLE_ALIASES), ...COMPUTED_VARIABLES, 'params.<clave>', 'plan.<código>.name'].join(', ')}`);
   return problems;
 }

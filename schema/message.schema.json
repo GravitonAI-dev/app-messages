@@ -183,12 +183,9 @@
             "default": "primary"
           },
           "plan": {
-            "enum": [
-              "plan_01",
-              "plan_02",
-              "plan_03"
-            ],
-            "description": "Solo con checkout: plan preseleccionado"
+            "type": "string",
+            "pattern": "^plan_\\d+$",
+            "description": "Solo con checkout: código de un plan de billing, preseleccionado"
           },
           "interval": {
             "enum": [
