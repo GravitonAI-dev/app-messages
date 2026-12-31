@@ -1,9 +1,9 @@
 {
-  "description": "Trial sin cuota con días por delante: aviso abajo, sin renovación (sólo activando un plan); la app sigue funcionando",
+  "description": "Gratis con la cuota diaria agotada: aviso abajo, con su renovación (o activando un plan); la app sigue funcionando",
   "codes": [
     {
       "code": "QUOTA_EXHAUSTED.INPUT_TOKENS_LIMIT_REACHED",
-      "params": { "plan_code": "plan_00", "used": 500000, "limit": 500000, "usage_percentage": 100, "since": "2026-10-02T13:03:34.478Z", "resets_at": null }
+      "params": { "plan_code": "plan_00", "used": 700000, "limit": 700000, "usage_percentage": 100, "since": "2026-10-02T13:03:34.478Z", "resets_at": "2026-10-03T13:03:34.478Z" }
     }
   ],
   "expected": { "block": false, "visible_now": ["trial_quota_exhausted"], "queue": ["trial_quota_exhausted"] }

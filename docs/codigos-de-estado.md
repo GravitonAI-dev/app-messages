@@ -233,7 +233,7 @@ Si la caducidad que se guarda en MongoDB (lo que lee el Gateway) debe distinguir
 
 1. ~~**`PLAN_REVOKED`**~~: decidido (ver la tabla de suscripciones de pago); sale `payment_failed`. Pendiente: la cancelación (§8).
 2. **¿La cuota se renueva?** Decidido por tipo de plan:
-   - **Trial** (`plan_00`): no se renueva. Agotada, solo vuelve activando un plan; si espera, el trial caduca por fecha (`PLAN_EXPIRED`). Mensaje `trial_quota_exhausted`, sin «Esperar a la renovación».
+   - **Gratis** (`plan_00`): cuota diaria (ventana de 24 h desde el alta) que se renueva sola, sin límite de días. Mensaje `trial_quota_exhausted`, con «Esperar a la renovación» y la opción de activar un plan.
    - **Plan de pago:** ventanas de uso en tramos fijos desde el pago (hoy semanales, 10080 min; `-1` en el plan = una sola ventana por periodo). Mensaje `quota_exhausted` con «Se renueva {{usage_reset}}»: telemetría da `resets_at` (fin de la ventana en curso) y la app lo pone en `usage_reset`; `null` sólo si el plan acaba con la ventana (texto genérico). Cada renovación de Stripe es una membresía nueva: el uso vuelve a cero. Además `/api/user-usage` trae `window_resets_at` con la cuenta sana, para la tarjeta Cuenta de Ajustes de la app.
 3. **Lo que guarda MongoDB:** ¿la caducidad guardada (lo que lee el Gateway) también debe separar fecha y cuota? Si una cuota agotada no debe impedir el resto de la app pero sí el chat, el Gateway ya lo resuelve con la capacidad o la cuota (`USAGE_LIMIT_EXCEEDED`). Conviene revisarlo con quien lleve el Gateway.
 4. **`N` de `PLAN_EXPIRING_SOON`** y la ventana de `PLAN_STARTED` (24 h): ¿configuración de telemetría o fijos?

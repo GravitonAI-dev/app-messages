@@ -3,8 +3,8 @@
   "id": "trial_quota_exhausted",
   "enabled": true,
   "title": {
-    "es": "Has agotado la IA de tu prueba",
-    "en": "You've used up your trial's AI"
+    "es": "Has agotado tu cuota diaria de IA",
+    "en": "You've used up your daily AI quota"
   },
   "size": "md",
   "position": "bottom",
@@ -18,6 +18,14 @@
     "en": "trial_quota_exhausted.en.html"
   },
   "actions": [
+    {
+      "label": {
+        "es": "Esperar a la renovación",
+        "en": "Wait for renewal"
+      },
+      "action": "dismiss",
+      "variant": "secondary"
+    },
     {
       "label": {
         "es": "Activar {{plan.plan_01.name}}",
